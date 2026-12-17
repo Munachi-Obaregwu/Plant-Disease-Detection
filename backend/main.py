@@ -1,6 +1,7 @@
 import json
 import tensorflow as tf
 import numpy as np
+import logging
 
 from io import BytesIO
 from pathlib import Path
@@ -33,6 +34,8 @@ if len(class_names) != 15:
     raise ValueError(
         f"Expected 15 classes, but found {len(class_names)}."
     )
+
+logger = logging.getLogger(__name__)
 
 # FastAPI application
 app = FastAPI(
@@ -95,10 +98,12 @@ async def predict(file: UploadFile = File(...)):
         image = image.convert("RGB")
         image = image.resize(IMG_SIZE)
 
-    except (UnidentifiedImageError, OSError):
+    except Exception:
+        logger.exception("An error occurred during plant disease prediction.")
+
         raise HTTPException(
-            status_code=400,
-            detail="The uploaded file is not a valid image."
+            status_code=500,
+            detail="Prediction failed. Please try again later."
         )
 
     # Prepare image for the CNN
