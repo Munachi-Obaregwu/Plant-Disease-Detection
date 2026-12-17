@@ -213,7 +213,7 @@ Aspiring Computer Science student and AI/ML enthusiast with an interest in machi
 
 These projects represent part of my ongoing journey in exploring artificial intelligence and building practical applications with Python.
 
-**Areas of Interest:*
+**Areas of Interest:**
 - Artificial Intelligence and Machine Learning
 - Deep Learning and Neural Networks
 - Software Development
