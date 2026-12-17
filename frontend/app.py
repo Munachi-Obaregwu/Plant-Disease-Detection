@@ -32,7 +32,7 @@ PREDICTION_URL = f"{API_URL}/predict"
 # Page styling
 st.title("🌿 Plant Disease Detection")
 st.write(
-    "Upload an image of a plant leaf to identify "
+    "Upload an upclose image of a plant leaf to identify "
     "possible diseases using our CNN model."
 )
 
